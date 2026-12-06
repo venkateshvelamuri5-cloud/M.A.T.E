@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
   const { data: profile } = await supabase.from('profiles').select('full_name, rank, email').eq('id', user.id).maybeSingle();
   const rank = rankFromLabel(profile?.rank);
   if (!rank) {
-    return NextResponse.json({ error: 'Pick your rank from the list in your profile and save it first. "Other" ranks can\'t use ship email.' }, { status: 400 });
+    return NextResponse.json({ error: 'Pick your rank from the list in your profile and save it first. Cadets and "Other" ranks can\'t use ship email.' }, { status: 400 });
   }
 
   const vessel = await getOrCreateVessel(masterEmail, vesselName, imo);
