@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Ship, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
 import { supabase } from '../../../src/supabase-client';
-import { rankFromLabel, subjectCode } from '../../../src/crew/ranks';
+import { isCadetRank, rankFromLabel, subjectCode } from '../../../src/crew/ranks';
 import { useOfficer } from '../_lib/officer';
 import { Button, Card, Field, inputClass } from '../_lib/ui';
 
@@ -167,6 +167,14 @@ export default function ShipAccess({ savedRank }: { savedRank?: string | null })
           <Button size="sm" variant="danger" onClick={unlink} disabled={busy}>{link.status === 'pending' ? 'Cancel request' : 'Unlink (signing off)'}</Button>
         </div>
       </div>
+    );
+  }
+
+  if (!rank && isCadetRank(savedRank)) {
+    return (
+      <p className="text-xs text-muted-foreground leading-relaxed">
+        Ship email is for officers, so it isn't available for cadets. You can still use M.A.T.E here with your sign-in address.
+      </p>
     );
   }
 

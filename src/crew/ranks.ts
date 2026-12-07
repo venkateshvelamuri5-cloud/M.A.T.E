@@ -11,13 +11,26 @@ export const RANKS: Rank[] = [
   { code: 'CE', label: 'Chief Engineer' },
   { code: '2E', label: '2nd Engineer' },
   { code: '3E', label: '3rd Engineer' },
+  { code: '4E', label: '4th Engineer' },
   { code: 'ETO', label: 'Electro-Technical Officer' }
 ];
 
-/** Picked by cadets, ratings and anyone else: they can use M.A.T.E but get no ship email routing. */
+/** Cadet ranks: on the dropdown, but like Other they get no ship email routing (no rank code). */
+export const DECK_CADET = 'Deck Cadet';
+export const ENGINE_CADET = 'Engine Cadet';
+export const CADET_RANKS = [DECK_CADET, ENGINE_CADET];
+
+/** Picked by ratings and anyone else: they can use M.A.T.E but get no ship email routing. */
 export const OTHER_RANK = 'Other';
 
-export const RANK_LABELS = [...RANKS.map(r => r.label), OTHER_RANK];
+/** The dropdown, by department, most senior first: each cadet comes last in their department. */
+export const RANK_LABELS = [
+  ...RANKS.filter(r => ['MS', 'CO', '2O', '3O'].includes(r.code)).map(r => r.label),
+  DECK_CADET,
+  ...RANKS.filter(r => ['CE', '2E', '3E', '4E', 'ETO'].includes(r.code)).map(r => r.label),
+  ENGINE_CADET,
+  OTHER_RANK
+];
 
 /** Ranks that need a return rule on the Master's Outlook. The Master reads their own mailbox. */
 export const ROUTED_RANKS = RANKS.filter(r => r.code !== 'MS');
@@ -38,6 +51,7 @@ const ALIASES: Record<string, string> = {
   'chief engineer': 'CE', 'c/e': 'CE', ce: 'CE',
   '2nd engineer': '2E', 'second engineer': '2E', '2/e': '2E',
   '3rd engineer': '3E', 'third engineer': '3E', '3/e': '3E',
+  '4th engineer': '4E', 'fourth engineer': '4E', '4/e': '4E', 'junior engineer': '4E',
   'electro-technical officer': 'ETO', 'electro technical officer': 'ETO', 'electrical officer': 'ETO', eto: 'ETO'
 };
 
@@ -52,6 +66,9 @@ export function rankFromLabel(label?: string | null): Rank | null {
 
 /** True when the rank text is exactly one of the dropdown's options. */
 export const isListedRank = (label?: string | null) => RANK_LABELS.includes((label || '').trim());
+
+/** True for Deck Cadet and Engine Cadet. */
+export const isCadetRank = (label?: string | null) => CADET_RANKS.includes((label || '').trim());
 
 /**
  * Reads the rank code from a subject such as "FW: A1 // MATE-CE" and whether it's a setup test.
