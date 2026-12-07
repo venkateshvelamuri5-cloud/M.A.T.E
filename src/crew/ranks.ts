@@ -11,6 +11,7 @@ export const RANKS: Rank[] = [
   { code: 'CE', label: 'Chief Engineer' },
   { code: '2E', label: '2nd Engineer' },
   { code: '3E', label: '3rd Engineer' },
+  { code: '4E', label: '4th Engineer' },
   { code: 'ETO', label: 'Electro-Technical Officer' }
 ];
 
@@ -26,7 +27,7 @@ export const OTHER_RANK = 'Other';
 export const RANK_LABELS = [
   ...RANKS.filter(r => ['MS', 'CO', '2O', '3O'].includes(r.code)).map(r => r.label),
   DECK_CADET,
-  ...RANKS.filter(r => ['CE', '2E', '3E', 'ETO'].includes(r.code)).map(r => r.label),
+  ...RANKS.filter(r => ['CE', '2E', '3E', '4E', 'ETO'].includes(r.code)).map(r => r.label),
   ENGINE_CADET,
   OTHER_RANK
 ];
@@ -50,6 +51,7 @@ const ALIASES: Record<string, string> = {
   'chief engineer': 'CE', 'c/e': 'CE', ce: 'CE',
   '2nd engineer': '2E', 'second engineer': '2E', '2/e': '2E',
   '3rd engineer': '3E', 'third engineer': '3E', '3/e': '3E',
+  '4th engineer': '4E', 'fourth engineer': '4E', '4/e': '4E', 'junior engineer': '4E',
   'electro-technical officer': 'ETO', 'electro technical officer': 'ETO', 'electrical officer': 'ETO', eto: 'ETO'
 };
 
